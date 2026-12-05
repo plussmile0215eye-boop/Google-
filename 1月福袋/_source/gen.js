@@ -41,14 +41,14 @@ const page=(w,h,fs,inner)=>`<!DOCTYPE html><html lang="ja"><head><meta charset="
 const sp=e=>`<div style="height:${e}em;flex:none"></div>`, fl=m=>`<div style="flex:1;min-height:${m}em"></div>`;
 const jobs=[
  ['Instagram投稿_1080x1350',1080,1350,21.5,`${sp(2.8)}${head()}${sp(2.1)}${plans()}${sp(1.4)}${menu()}${fl(1)}
-  <div class="cta" style="font-size:1.25em;padding:.65em 2.2em">ご予約・ご購入はスタッフまで</div>${sp(.8)}${foot}${sp(2.4)}`],
+  <div class="cta" style="font-size:1.25em;padding:.65em 2.2em">チケットのご購入はスタッフまで</div>${sp(.8)}${foot}${sp(2.4)}`],
  ['Instagramストーリーズ_1080x1920',1080,1920,26,`${sp(5)}${head(1)}${sp(3)}${plans(1.4)}${sp(2.4)}${menu(1.05)}${fl(2)}
-  <div style="font-size:1em;font-weight:700;color:#6f5f5c;margin-bottom:.7em">DM・LINE・ご来店時にお声がけください</div>
-  <div class="cta" style="font-size:1.25em;padding:.65em 2.2em">ご予約はプロフィールのリンクから</div>${sp(.8)}${foot}${sp(5)}`],
- ['LINE配信用_1040x1040',1040,1040,18,`${sp(2.6)}${head(.92)}${sp(1.7)}${plans(.85)}${sp(1.2)}${menu(.95)}${fl(1)}
-  <div class="cta" style="font-size:1.15em;padding:.55em 2em">このLINEに「福袋」と送ってご予約</div>${sp(2.6)}`],
+  <div style="font-size:1em;font-weight:700;color:#6f5f5c;margin-bottom:.7em">ご予約はプロフィールのリンクから</div>
+  <div class="cta" style="font-size:1.25em;padding:.65em 2.2em">チケットのご購入はスタッフまで</div>${sp(.8)}${foot}${sp(5)}`],
+ ['LINE配信用_1040x1040',1040,1040,17.5,`${sp(2.4)}${head(.92)}${sp(1.7)}${plans(.85)}${sp(1.2)}${menu(.95)}${fl(1)}
+  <div class="cta" style="font-size:1.15em;padding:.55em 2em">チケットのご購入はスタッフまで</div><div style="font-size:.9em;font-weight:700;color:#6f5f5c;margin-top:.5em">ご予約はこのLINEからどうぞ</div>${sp(2.4)}`],
  ['店頭POP_A4',794,1123,17,`${sp(4)}${head()}${sp(2.3)}${plans(1.2)}${sp(1.8)}${menu()}${fl(1)}
-  <div class="cta" style="font-size:1.3em;padding:.65em 2.4em">ご購入はお気軽にスタッフまで</div>${sp(.8)}
+  <div class="cta" style="font-size:1.3em;padding:.65em 2.4em">チケットのご購入はスタッフまで</div>${sp(.8)}
   <div class="foot" style="font-size:.85em">※1月中の販売／なくなり次第終了</div>${sp(3.6)}`],
 ];
 (async()=>{const b=await chromium.launch();
