@@ -16,7 +16,7 @@ body{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);-webkit-print-col
 .stamp .n{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1}
 .stamp .d{font-size:1.7mm;color:#b9a9a0}
 .pill{background:var(--red);color:#fff;border-radius:99mm;font-weight:900;display:inline-block}
-.box{border:.3mm solid #9a8a86;background:#fff}
+.box{border:.5mm solid #8a7470;background:#fff;border-radius:.8mm}
 `;
 const ume=(c,s,pos)=>`<svg style="position:absolute;${pos};width:${s}mm;height:${s}mm" viewBox="-50 -50 100 100">${[0,72,144,216,288].map(a=>`<circle cx="${28*Math.sin(a*Math.PI/180)}" cy="${-28*Math.cos(a*Math.PI/180)}" r="24" fill="${c}"/>`).join('')}<circle r="12" fill="#e2c27a"/></svg>`;
 const P={
@@ -44,22 +44,25 @@ const front=k=>`<div class="card bg"><div class="frame"></div>
   <b style="color:var(--red)">+Smile. プリュスマイル</b>　熊本市東区尾ノ上1丁目38-24　080-9365-7551</div>
 </div>`;
 // ---------- customer back
-const stamps=(k)=>{const p=P[k];
- if(k==='A') return `<div style="display:flex;gap:2.4mm;justify-content:center">${[1,2,3,4,5].map(i=>`<div class="stamp" style="width:14mm;height:14mm"><div class="n" style="font-size:4.6mm">${i}</div><div class="d">／</div></div>`).join('')}</div>`;
- if(k==='B') return `<div style="display:grid;grid-template-columns:repeat(6,10.4mm);gap:1.6mm 1.8mm;justify-content:center">${[...Array(12)].map((_,i)=>i<11?`<div class="stamp" style="width:10.4mm;height:10.4mm"><div class="n" style="font-size:3.6mm">${i+1}</div><div class="d">／</div></div>`:`<div style="width:10.4mm;height:10.4mm;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.2mm;font-weight:900;text-align:center;line-height:1.15">THANK<br>YOU</div>`).join('')}</div>`;
- return `<div style="display:grid;grid-template-columns:repeat(6,11.2mm);gap:1.6mm;justify-content:center">${[1,2,3,4,5,6].map(i=>`<div style="display:flex;flex-direction:column;align-items:center;gap:.6mm"><div style="font-size:2mm;font-weight:900;color:var(--red)">${i}ヶ月目</div><div class="stamp" style="width:11.2mm;height:11.2mm"><div style="font-size:1.9mm;font-weight:900">フル施術</div><div class="d">／</div></div></div>`).join('')}</div>
- <div class="f" style="margin:2.2mm 4mm 0">通い放題期間<div class="line"></div>〜<div class="line"></div></div>`;};
+const tbox=(lab,w,h,head)=>`<div style="width:${w}mm;height:${h}mm;border:.55mm solid var(--gold);border-radius:1.2mm;background:#fff;display:flex;flex-direction:column;overflow:hidden">
+ <div style="background:${head?'var(--red)':'var(--gold)'};color:#fff;font-weight:900;font-size:${head?1.9:2.3}mm;display:flex;align-items:center;justify-content:space-between;padding:.2mm 1mm;line-height:1.25"><span>${lab}</span><span style="font-weight:700;font-size:1.7mm;opacity:.95">／</span></div>
+ <div style="flex:1;position:relative"><div style="position:absolute;left:.8mm;top:.4mm;font-size:1.45mm;color:#b9a9a0;font-weight:700">施術内容</div></div></div>`;
+const stamps=(k)=>{
+ if(k==='A') return `<div style="display:flex;gap:1.6mm;justify-content:center">${[1,2,3,4,5].map(i=>tbox(i+'回目',14.6,28)).join('')}</div>`;
+ if(k==='B') return `<div style="display:grid;grid-template-columns:repeat(6,12.6mm);gap:1.4mm 1.4mm;justify-content:center">${[...Array(12)].map((_,i)=>i<11?tbox(i+1,12.6,15.6):`<div style="width:12.6mm;height:15.6mm;border-radius:1.2mm;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.1mm;font-weight:900;text-align:center;line-height:1.2">THANK<br>YOU</div>`).join('')}</div>`;
+ return `<div style="display:grid;grid-template-columns:repeat(6,12.6mm);gap:1.4mm;justify-content:center">${[1,2,3,4,5,6].map(i=>tbox(i+'ヶ月目',12.6,25,1)).join('')}</div>
+ <div class="f" style="margin:1.8mm 5mm 0;font-size:2.2mm">通い放題期間<div class="line" style="height:3mm"></div>〜<div class="line" style="height:3mm"></div></div>`;};
 const back=k=>`<div class="card bg" style="background-color:#fff"><div class="frame"></div>
- <div style="position:absolute;left:0;right:0;top:4.6mm;text-align:center">
-  <div style="font-size:3.1mm;font-weight:900">${k==='C'?'ご来店チェック':'スタンプカード'}<span style="font-size:2.3mm;color:var(--sub);font-weight:700">　${k}　${P[k].t}</span></div>
+ <div style="position:absolute;left:0;right:0;top:3.8mm;text-align:center">
+  <div style="font-size:2.9mm;font-weight:900">${k==='C'?'ご来店チェック':'スタンプカード'}<span style="font-size:2.3mm;color:var(--sub);font-weight:700">　${k}　${P[k].t}</span></div>
  </div>
- <div style="position:absolute;left:0;right:0;top:${k==='B'?11.5:k==='A'?16:12.5}mm">${stamps(k)}</div>
- <div style="position:absolute;left:4mm;right:4mm;bottom:3.8mm;text-align:center;font-size:1.75mm;line-height:1.45;color:var(--sub);font-weight:700">
-  ${menuTxt(k)}<br>ご来店時にこのカードをお持ちください／ご本人様のみ有効</div>
+ <div style="position:absolute;left:0;right:0;top:${k==='B'?9.6:k==='A'?11:9.6}mm">${stamps(k)}</div>
+ <div style="position:absolute;left:4mm;right:4mm;bottom:3mm;text-align:center;font-size:1.6mm;line-height:1.35;color:var(--sub);font-weight:700">
+  ${menuTxt(k)}　｜　ご本人様のみ有効</div>
 </div>`;
 // ---------- karte card
 const karte=k=>{const p=P[k];
- const cell=(lab,w,h)=>`<div class="box" style="width:${w}mm;height:${h}mm;position:relative"><div style="position:absolute;left:.6mm;top:.3mm;font-size:${k==='C'?1.7:2.1}mm;font-weight:900;color:var(--red)">${lab}</div><div style="position:absolute;right:.6mm;bottom:.4mm;font-size:1.4mm;color:#aaa">担当</div><div style="position:absolute;left:0;right:0;top:${h/2}mm;text-align:center;font-size:1.6mm;color:#bbb">／</div></div>`;
+ const cell=(lab,w,h)=>`<div class="box" style="width:${w}mm;height:${h}mm;position:relative"><div style="position:absolute;left:.6mm;top:.3mm;font-size:${k==='C'?1.7:2.1}mm;font-weight:900;color:var(--red)">${lab}</div><div style="position:absolute;right:.8mm;top:.4mm;font-size:1.6mm;color:#aaa">／</div><div style="position:absolute;left:.6mm;top:3mm;font-size:1.35mm;color:#bbb">施術</div><div style="position:absolute;right:.6mm;bottom:.4mm;font-size:1.4mm;color:#aaa">担当</div></div>`;
  let grid;
  if(k==='A') grid=`<div style="display:grid;grid-template-columns:repeat(5,15.4mm);gap:1mm">${[1,2,3,4,5].map(i=>cell(i+'回目',15.4,22)).join('')}</div>`;
  else if(k==='B') grid=`<div style="display:grid;grid-template-columns:repeat(6,12.8mm);gap:.8mm">${[...Array(12)].map((_,i)=>i<11?cell(i+1,12.8,12.6):`<div style="width:12.8mm;height:12.6mm;display:flex;align-items:center;justify-content:center;font-size:2mm;font-weight:900;color:var(--sub);border:.3mm dashed #ccc">完了</div>`).join('')}</div>`;
@@ -76,7 +79,7 @@ const karte=k=>{const p=P[k];
   <div style="display:flex;gap:3mm;align-items:flex-end"><div class="f" style="font-size:2.2mm">${p.price}　□現金 □カード □他</div><div class="f" style="flex:1;font-size:2.2mm">期限<div class="line"></div></div></div>
  </div>
  <div style="position:absolute;left:0;right:0;top:${k==='C'?18.4:k==='A'?20:18.6}mm;display:flex;justify-content:center">${grid}</div>
- <div style="position:absolute;left:3mm;right:3mm;bottom:1.2mm;font-size:1.6mm;color:var(--sub);font-weight:700;text-align:center">日付・メニュー略号（パ／眉W／眉P／F${p.hbl?'／HBL':''}）・担当を記入</div>
+ <div style="position:absolute;left:3mm;right:3mm;bottom:1.2mm;font-size:1.6mm;color:var(--sub);font-weight:700;text-align:center">日付・施術内容（パ／眉W／眉P／F${p.hbl?'／HBL':''}）・担当を記入</div>
 </div>`;};
 const sheet=f=>`<div class="sheet">${Array(10).fill(f).join('')}</div>`;
 const doc=b=>`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>${css}@page{size:A4;margin:0}</style></head><body>${b}</body></html>`;
