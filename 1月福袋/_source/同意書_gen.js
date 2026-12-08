@@ -1,6 +1,7 @@
 const fs=require('fs');const {chromium}=require('playwright');const OUT=process.argv[2];
 const items=[
- ['<b>返金について</b>','ご購入後の<b class="r">返金・払い戻し・解約・現金への交換は、いかなる理由でもお受けできません。</b>有効期限内に使い切れなかった回数分・期間分についても同様です。<span class="s">（法令により認められる場合を除きます）</span>'],
+ ['<b>返金について</b>','Aプランは、お客様のご都合による返金・払い戻し・現金への交換はできません。B・Cプランは、別紙の契約書面のとおり、クーリング・オフおよび中途解約ができます。'],
+ ['<b>キャンセル</b>','ご予約の変更・キャンセルは、営業時間内（9:00〜17:00）にお電話（080-9365-7551）でご連絡ください。<b class="r">当日キャンセル（無断・15分以上の遅刻・当日の大幅な時間変更を含む）は1回分を消化</b>（Cプランはその月のフル施術1回分）、<b class="r">前日キャンセルは施術料金の50%</b>をいただきます。10分以上の遅刻は施術内容が変わる場合があります。'],
  ['<b>ご利用者</b>','チケットはご購入者様ご本人のみご利用いただけます。ご家族・ご友人への譲渡や共有はできません。'],
  ['<b>有効期限</b>','有効期限を過ぎた残りの回数・期間は無効となります。期限の延長はできません。'],
  ['<b>プラン変更</b>','ご購入後のプラン変更、および差額の返金はできません。'],
@@ -40,14 +41,14 @@ td.l{width:27mm;background:#faf3ea;font-weight:900}
 .sw{margin-top:2mm;background:#b8232f;color:#fff;font-weight:900;font-size:3.2mm;padding:1.6mm 3mm;border-radius:1mm;text-align:center}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 6mm;margin-top:3mm;font-size:3.1mm;font-weight:700}
 .sg div{display:flex;align-items:flex-end;gap:1.5mm}.sg i{flex:1;border-bottom:.25mm solid #9a8a86;height:4mm}
-.sn{margin-top:2.6mm;font-size:2.7mm;line-height:1.7;color:#5a4a48;font-weight:700}
+.sn{margin-top:2.2mm;font-size:2.6mm;line-height:1.65;color:#5a4a48;font-weight:700}
 </style></head><body><div class="pg">
 <h1>福袋チケット ご購入同意書</h1>
 <div class="sub">2027年1月限定 福袋（A 5回チケット／B 11回チケット／C 6ヶ月通い放題）</div>
-<div class="warn">ご購入後の返金は、いかなる場合もできません<small>ご購入前に、以下の内容を必ずご確認ください</small></div>
+<div class="warn">ご購入前に、以下の内容を必ずご確認ください<small>返金・キャンセルのルールもこちらに記載しています</small></div>
 <ol>${items.map(([h,t])=>`<li><span class="h">${h}</span><span>${t}</span></li>`).join('')}</ol>
-<div class="agree">上記の内容（返金不可を含む）をすべて確認し、同意のうえ購入します。</div>
-<div class="cb"><i></i>返金不可について説明を受け、理解しました</div>
+<div class="agree">上記の内容（返金・キャンセルのルールを含む）をすべて確認し、同意のうえ購入します。</div>
+<div class="cb"><i></i>返金・キャンセルのルールについて説明を受け、理解しました</div>
 <table>
 <tr><td class="l">ご記入日</td><td>　　　　年　　　月　　　日</td><td class="l">お電話番号</td><td></td></tr>
 <tr><td class="l">ご署名</td><td colspan="3"></td></tr>
@@ -58,12 +59,12 @@ td.l{width:27mm;background:#faf3ea;font-weight:900}
 <div class="cut">✂ ― ― ― ― ― ― ― ― 切り取ってお客様へお渡しください ― ― ― ― ― ― ― ―</div>
 <div class="slip">
  <div class="st">福袋チケット ご購入控え<span>お客様控え</span></div>
- <div class="sw">ご購入後の返金・払い戻し・解約は、いかなる理由でもお受けできません<span class="s" style="color:#fff">（法令により認められる場合を除きます）</span></div>
+ <div class="sw">当日キャンセル（無断・15分以上の遅刻含む）は1回分消化／前日キャンセルは50%</div>
  <div class="sg">
   <div>お名前<i></i>様</div><div>ご購入日<i></i></div>
   <div>プラン　□A　□B　□C</div><div>有効期限<i></i>まで</div>
  </div>
- <div class="sn">・ご本人様のみ有効（譲渡・共有不可）　・期限後の残り回数／期間は無効　・プラン変更不可<br>・他のクーポン・割引との併用不可　・ご来店時はチケットカードをお持ちください</div>
+ <div class="sn">・変更・キャンセルはお電話で（080-9365-7551／9:00〜17:00）　・Aプランはお客様都合の返金不可（B・Cは契約書面のとおり）<br>・ご本人様のみ有効（譲渡・共有不可）　・期限後の残り回数／期間は無効　・プラン変更不可<br>・他のクーポン・割引との併用不可　・ご来店時はチケットカードをお持ちください</div>
  <div class="shop" style="margin-top:2mm"><span><b>+Smile. プリュスマイル</b>　熊本市東区尾ノ上1丁目38-24　TEL 080-9365-7551</span></div>
 </div>
 </div></body></html>`;
