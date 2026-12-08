@@ -24,7 +24,7 @@ const cooling=`<div class="red"><div style="font-size:3.5mm;font-weight:900;marg
 <li>すでに施術が提供されている場合であっても、当該施術の対価その他の金銭の支払いを請求することはありません。</li>
 <li>すでに受領している代金がある場合は、速やかに全額を返還いたします。</li>
 <li>事業者による不実告知や威迫により誤認・困惑してクーリング・オフを行わなかった場合は、改めてクーリング・オフができる旨の書面を受領した日を含めて8日間を経過するまで、クーリング・オフが可能です。</li></ol>
-<div style="margin-top:1mm">【通知先】郵送：${ADDR}　+Smile.（プリュスマイル）宛<br>メール：<span class="b" style="min-width:55mm;border-color:#d0101b"></span>　公式LINE：@eey7298l</div></div>`;
+<div style="margin-top:1mm">【通知先】郵送：${ADDR}　+Smile.（プリュスマイル）宛<br>メール：hiraki@smile-eye.jp　公式LINE：@eey7298l</div></div>`;
 const chuto=`<p>クーリング・オフ期間経過後であっても、契約期間内であればいつでも将来に向かって本契約を中途解約することができます。その場合、受領済みの代金から以下の金額を差し引いた残額を返還いたします。</p>
 <ul><li><b>施術開始前</b>：解約手数料 20,000円</li><li><b>施術開始後</b>：すでに提供された施術の対価（※1）＋ 解約手数料（※2）</li></ul>
 <p>（※1）提供済みの対価の計算方法　Bプラン：1回単価 5,454円 × 利用回数／Cプラン：1ヶ月単価 15,000円 × 経過月数（1ヶ月未満の端数は日割り計算）<br>
@@ -35,7 +35,7 @@ const tokuyaku=`<ol>
 <li>チケットはご契約者様ご本人のみご利用いただけます（譲渡・共有不可）。他のクーポン・割引との併用はできません。</li>
 <li>予約の変更・キャンセルは、予約日の前日<span class="b" style="min-width:10mm"></span>時までにご連絡ください。無断キャンセルの場合、Bプランはチケット1回分、Cプランはその月のフル施術1回分を消化扱いとします（キャンセル料<span class="b" style="min-width:14mm"></span>円をいただく場合があります）。ただし、法定の中途解約時の精算においては、実際に提供された施術の対価のみを差し引きます。</li>
 <li>皮膚疾患・アレルギー・妊娠中・直近の美容医療施術歴・服薬などがある場合は、必ず施術前にお申し出ください。お肌や体調の状態により、施術をお断り・変更する場合があります。</li></ol>`;
-const plans=`<p>対象メニュー（B・C共通）：${menu}<br>1回あたりの標準施術時間：約<span class="b" style="min-width:16mm"></span>分（選択メニューにより異なります）</p>
+const plans=`<p>対象メニュー（B・C共通）：${menu}<br>1回あたりの標準施術時間：約60〜90分（選択メニューにより異なります）</p>
 <table><tr><th>□ Bプラン<br>11回チケット</th><td>回数：全11回<br>契約期間（有効期限）：　　　　年　　月　　日 〜 　　　　年　　月　　日（□6ヶ月間　□1年間）</td></tr>
 <tr><th>□ Cプラン<br>6ヶ月 通い放題</th><td>利用条件：契約期間中、対象メニューの施術をご利用いただけます（フル施術は毎月1回まで。その他の制限：<span class="b" style="min-width:45mm"></span>）<br>契約期間：　　　　年　　月　　日 〜 　　　　年　　月　　日（6ヶ月間）</td></tr></table>`;
 const pay=`<table><tr><th>入会金</th><td>0円</td></tr>
@@ -44,7 +44,7 @@ const pay=`<table><tr><th>入会金</th><td>0円</td></tr>
 <tr><th>支払総額（税込）</th><td><span class="b" style="min-width:35mm"></span> 円（上記以外にお支払いいただく金銭はありません）</td></tr>
 <tr><th>支払時期・方法</th><td>契約締結時に一括払い：□現金　□クレジットカード　□QR決済・電子マネー</td></tr></table>`;
 const koben=`<ul><li>クレジットカードの分割払い等（割賦購入あっせん）をご利用の場合、事業者に対して生じている事由をもって、クレジット会社からの支払請求を拒むことができます（抗弁権の接続）。</li><li>前受金の保全措置は講じておりません。</li></ul>`;
-const jigyo=`<table><tr><th>店舗名（屋号）</th><td>+Smile.（プリュスマイル）</td></tr><tr><th>代表者氏名</th><td></td></tr>
+const jigyo=`<table><tr><th>店舗名（屋号）</th><td>+Smile.（プリュスマイル）</td></tr><tr><th>代表者氏名</th><td>田中 詩織</td></tr>
 <tr><th>所在地</th><td>${ADDR}</td></tr><tr><th>電話番号</th><td>${TEL}</td></tr></table>`;
 const gaiyo=`<div class="doc"><h1>特定継続的役務提供 概要書面</h1><div class="lead">（事前説明書）</div>
 <div class="read">この書面の内容を十分にお読みください。</div>
@@ -68,7 +68,7 @@ const keiyaku=(label)=>`<div class="doc"><div class="tag">${label}</div><h1>特�
 <h2>第5条（特約・施術上の注意事項）</h2>${tokuyaku}
 <h2>第6条（個人情報・紛争の解決）</h2><ol><li>甲は、本契約により取得した乙の個人情報を、施術の提供およびサロンからのご連絡の目的以外には使用しません。</li><li>本契約に関して紛争が生じた場合は、甲乙誠実に協議のうえ解決するものとし、裁判による場合は法令の定める裁判所によるものとします。</li></ol>
 <div class="sign"><h2>契約当事者 署名欄</h2>
-<table><tr><th>甲（事業者）</th><td>+Smile.（プリュスマイル）<br>${ADDR}　TEL ${TEL}<br>代表者氏名：<span class="b" style="min-width:55mm"></span>　印<br>契約担当者氏名：<span class="b" style="min-width:45mm"></span></td></tr>
+<table><tr><th>甲（事業者）</th><td>+Smile.（プリュスマイル）<br>${ADDR}　TEL ${TEL}<br>代表者氏名：田中 詩織　　　　印<br>契約担当者氏名：<span class="b" style="min-width:45mm"></span></td></tr>
 <tr><th>乙（お客様）</th><td>私は、事前に概要書面の交付を受けて内容の説明を受けたうえ、本契約書面を受領し、上記内容にて契約を締結いたします。<br>
 ご住所：〒<span class="b" style="min-width:18mm"></span> <span class="b" style="min-width:95mm"></span><br>
 お名前（ご署名）：<span class="b" style="min-width:60mm"></span>　お電話番号：<span class="b" style="min-width:40mm"></span><br>
