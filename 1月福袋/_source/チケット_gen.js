@@ -52,7 +52,7 @@ const stamps=(k)=>{
  if(k==='B') return `<div style="display:grid;grid-template-columns:repeat(6,12.6mm);gap:1.4mm 1.4mm;justify-content:center">${[...Array(12)].map((_,i)=>i<11?tbox(i+1,12.6,15.6):`<div style="width:12.6mm;height:15.6mm;border-radius:1.2mm;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.1mm;font-weight:900;text-align:center;line-height:1.2">THANK<br>YOU</div>`).join('')}</div>`;
  return `<div style="display:grid;grid-template-columns:repeat(6,12.6mm);gap:1.4mm;justify-content:center">${[1,2,3,4,5,6].map(i=>tbox(i+'ヶ月目',12.6,25,1)).join('')}</div>
  <div class="f" style="margin:1.8mm 5mm 0;font-size:2.2mm">通い放題期間<div class="line" style="height:3mm"></div>〜<div class="line" style="height:3mm"></div></div>`;};
-const back=k=>`<div class="card bg" style="background-color:#fff"><div class="frame"></div>
+const back=k=>`<div class="card bg" style="background-color:#fff;outline:none">
  <div style="position:absolute;left:0;right:0;top:3.8mm;text-align:center">
   <div style="font-size:2.9mm;font-weight:900">${k==='C'?'ご来店チェック':'スタンプカード'}<span style="font-size:2.3mm;color:var(--sub);font-weight:700">　${k}　${P[k].t}</span></div>
  </div>
@@ -81,12 +81,13 @@ const karte=k=>{const p=P[k];
  <div style="position:absolute;left:0;right:0;top:${k==='C'?18.4:k==='A'?20:18.6}mm;display:flex;justify-content:center">${grid}</div>
  <div style="position:absolute;left:3mm;right:3mm;bottom:1.2mm;font-size:1.6mm;color:var(--sub);font-weight:700;text-align:center">日付・施術内容（パ／眉W／眉P／F${p.hbl?'／HBL':''}）・担当を記入</div>
 </div>`;};
-const sheet=f=>`<div class="sheet">${Array(10).fill(f).join('')}</div>`;
+const DX=parseFloat(process.env.BACK_DX||'0'),DY=parseFloat(process.env.BACK_DY||'0');
+const sheet=(f,isBack)=>`<div class="sheet" style="${isBack&&(DX||DY)?`transform:translate(${DX}mm,${DY}mm)`:''}">${Array(10).fill(f).join('')}</div>`;
 const doc=b=>`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>${css}@page{size:A4;margin:0}</style></head><body>${b}</body></html>`;
 const prev=b=>`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>${css}body{background:#e9e4df;padding:6mm}.grid{display:grid;grid-template-columns:repeat(3,91mm);gap:5mm 6mm}.lab{font-size:3.4mm;font-weight:900;margin:0 0 1.5mm}.card{outline:none;box-shadow:0 .6mm 2mm rgba(0,0,0,.15)}</style></head><body>${b}</body></html>`;
 (async()=>{const br=await chromium.launch();const pg=await br.newPage();
  const go=async(html,f)=>{fs.writeFileSync('t.html',html);await pg.goto('file://'+process.cwd()+'/t.html');await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(700);await f();};
- await go(doc(['A','B','C'].map(k=>sheet(front(k))+sheet(back(k))).join('')),()=>pg.pdf({path:`${OUT}/お客様用チケット_A4印刷用_両面.pdf`,format:'A4',printBackground:true,preferCSSPageSize:true}));
+ await go(doc(['A','B','C'].map(k=>sheet(front(k))+sheet(back(k),true)).join('')),()=>pg.pdf({path:`${OUT}/お客様用チケット_A4印刷用_両面.pdf`,format:'A4',printBackground:true,preferCSSPageSize:true}));
  await go(doc(['A','B','C'].map(k=>sheet(karte(k))).join('')),()=>pg.pdf({path:`${OUT}/カルテ貼付用カード_A4印刷用.pdf`,format:'A4',printBackground:true,preferCSSPageSize:true}));
  const pv=await br.newPage({deviceScaleFactor:2});
  const shot=async(html,path)=>{fs.writeFileSync('t.html',html);await pv.goto('file://'+process.cwd()+'/t.html');await pv.evaluate(()=>document.fonts.ready);await pv.waitForTimeout(700);const el=await pv.$('body > div');await el.screenshot({path});};
