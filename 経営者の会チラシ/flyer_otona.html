@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf5f0; --sand:#f1e6dd; --rose:#c48b8f; --rose-d:#9c5f66; --rose-l:#efdcd9;
+  --gold:#b39062; --gold-l:#d8c3a0; --ink:#4b3b3c; --ink-l:#7a6766;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:800px;height:1131px;font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);overflow:hidden}
+.page{position:relative;width:800px;height:1131px;padding:20px;
+  background:linear-gradient(135deg,#ead7d1 0%,#f3e7df 45%,#e8d6cf 100%)}
+.inner{position:relative;height:100%;background:var(--ivory);padding:13px 34px 13px;overflow:hidden}
+.inner::before{content:"";position:absolute;inset:10px;border:1px solid var(--gold-l);pointer-events:none}
+.inner::after{content:"";position:absolute;inset:14px;border:.6px solid var(--gold-l);pointer-events:none}
+.corner{position:absolute;width:46px;height:46px;pointer-events:none}
+
+.serif{font-family:"Shippori Mincho B1",serif}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.06em}
+[style],.date,.fee,.get .n,.flow li .s,.place .nm,.qr span{font-variant-numeric:lining-nums}
+
+/* header */
+.head{position:relative;text-align:center;padding-top:4px}
+.head .en-top{font-size:17px;color:var(--gold)}
+.head .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px;color:var(--rose-d);font-family:"Shippori Mincho B1";font-weight:600;font-size:19px;letter-spacing:.3em}
+.head .orn::before,.head .orn::after{content:"";width:70px;height:1px;background:var(--gold-l)}
+.title{font-family:"Shippori Mincho B1";font-weight:800;font-size:58px;line-height:1.1;letter-spacing:.14em;color:var(--ink);margin-top:2px;padding-left:.14em}
+.title .no{color:var(--rose)}
+.limit{display:inline-block;margin-top:4px;font-family:"Shippori Mincho B1";font-weight:600;font-size:14px;letter-spacing:.2em;color:var(--rose-d);border-top:1px solid var(--gold-l);border-bottom:1px solid var(--gold-l);padding:3px 18px}
+
+.visual{display:block;margin:6px auto 0}
+
+.msg{margin:8px auto 0;width:640px;text-align:center;font-family:"Shippori Mincho B1";font-weight:500;font-size:14px;line-height:1.9;letter-spacing:.04em}
+.msg b{font-weight:700;color:var(--rose-d)}
+
+.catch{margin:10px auto 0;width:600px;text-align:center;background:var(--rose);color:#fff;font-family:"Shippori Mincho B1";font-weight:600;font-size:18px;letter-spacing:.12em;padding:9px 0;position:relative}
+.catch::before{content:"";position:absolute;inset:4px;border:.8px solid rgba(255,255,255,.55)}
+
+/* body */
+.grid{display:grid;grid-template-columns:1fr 216px;gap:14px;margin-top:14px}
+.box{position:relative;background:#fff;border:1px solid var(--rose-l);padding:11px 16px}
+.h{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
+.h .ja{font-family:"Shippori Mincho B1";font-weight:700;font-size:15.5px;letter-spacing:.12em;color:var(--ink)}
+.h .en{font-size:13px;color:var(--gold)}
+.h::before,.h::after{content:"";width:28px;height:1px;background:var(--gold-l)}
+
+.recs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rec{text-align:center;font-size:11.5px;font-weight:500;line-height:1.6}
+.rec .ic{width:40px;height:40px;margin:0 auto 5px;border-radius:50%;border:1px solid var(--gold-l);background:var(--sand);display:flex;align-items:center;justify-content:center}
+.rec .ic svg{width:22px;height:22px;stroke:var(--rose-d);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+.gets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px}
+.get{display:flex;gap:10px}
+.get .n{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-size:26px;line-height:1;color:var(--rose)}
+.get h4{font-family:"Shippori Mincho B1";font-size:13.2px;font-weight:700;line-height:1.35;color:var(--ink)}
+.get p{font-size:10.8px;line-height:1.6;margin-top:3px;color:var(--ink-l)}
+
+.grid>div:first-child>.box:last-child{flex:1;display:flex;flex-direction:column;justify-content:center}
+/* side */
+.side{display:flex;flex-direction:column;gap:12px}
+.date{background:var(--ink);color:#fff;text-align:center;padding:12px 10px 12px;position:relative}
+.date::before{content:"";position:absolute;inset:5px;border:.8px solid rgba(216,195,160,.6)}
+.date .lbl{font-family:"Shippori Mincho B1";font-weight:600;font-size:13px;letter-spacing:.3em;color:var(--gold-l)}
+.date .yr{font-family:"Cormorant Garamond";font-size:16px;letter-spacing:.3em;margin-top:2px;color:var(--gold-l)}
+.date .d{font-family:"Cormorant Garamond";font-weight:500;line-height:1;margin-top:2px}
+.date .d .m{font-size:40px}
+.date .d .sl{font-size:34px;color:var(--gold-l);margin:0 2px}
+.date .d .dd{font-size:66px}
+.date .dow{font-family:"Shippori Mincho B1";font-size:15px;margin-top:2px;letter-spacing:.1em}
+.date .dow span{display:inline-block;width:28px;height:28px;line-height:27px;border:1px solid var(--gold-l);border-radius:50%;margin-left:4px}
+.date .tm{font-family:"Cormorant Garamond";font-size:24px;font-weight:600;margin-top:8px;letter-spacing:.06em;border-top:.8px solid rgba(216,195,160,.6);padding-top:6px}
+
+.fee{text-align:center}
+.fee .lbl{font-family:"Shippori Mincho B1";font-weight:700;font-size:14px;letter-spacing:.3em}
+.fee .sub{font-size:11.5px;margin-top:4px;color:var(--ink-l)}
+.fee .yen{font-family:"Cormorant Garamond";font-weight:600;font-size:44px;color:var(--rose-d);line-height:1.1}
+.fee .yen small{font-size:26px;margin-right:2px}
+.fee .pay{font-size:11px;color:var(--ink-l)}
+.fee .cap{margin-top:8px;font-family:"Shippori Mincho B1";font-weight:700;font-size:12.5px;letter-spacing:.08em;border-top:1px solid var(--rose-l);padding-top:7px}
+
+/* bottom */
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.flow ol{list-style:none;display:flex;flex-direction:column;gap:5px}
+.flow li{display:flex;align-items:baseline;gap:10px;font-size:13px;font-weight:500}
+.flow li .s{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-size:19px;color:var(--rose);width:14px}
+.place{display:flex;gap:14px;align-items:center}
+.place .ph{flex:0 0 92px;height:92px;overflow:hidden;border:4px solid #fff;outline:1px solid var(--gold-l)}
+.place .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.place .nm{font-family:"Cormorant Garamond";font-weight:600;font-size:25px;letter-spacing:.06em;line-height:1.1}
+.place .kana{font-size:11px;color:var(--ink-l);letter-spacing:.2em;margin-top:2px}
+.place .ad{font-size:12.5px;margin-top:8px;line-height:1.6}
+
+.apply{margin-top:12px;display:flex;align-items:center;gap:14px;background:var(--sand);padding:9px 20px;position:relative}
+.apply::before{content:"";position:absolute;inset:5px;border:.8px solid var(--gold-l);pointer-events:none}
+.apply .txt{flex:1}
+.apply .en{font-size:13px;color:var(--gold)}
+.apply h3{font-family:"Shippori Mincho B1";font-weight:700;font-size:19px;letter-spacing:.1em}
+.apply p{font-size:12.5px;margin-top:4px}
+.qr{text-align:center;background:#fff;padding:6px 6px 3px;position:relative}
+.qr img{width:68px;height:68px;display:block}
+.qr span{display:block;font-family:"Cormorant Garamond";font-size:12px;font-weight:600;margin-top:1px}
+</style>
+</head>
+<body>
+<div class="page"><div class="inner">
+
+  <!-- corner ornaments -->
+  <svg class="corner" style="left:6px;top:6px" viewBox="0 0 46 46"><path d="M4 30 V4 H30" stroke="#b39062" stroke-width="1.2" fill="none"/><circle cx="4" cy="4" r="2.6" fill="#b39062"/><path d="M10 22 q0-12 12-12" stroke="#d8c3a0" fill="none"/></svg>
+  <svg class="corner" style="right:6px;top:6px;transform:scaleX(-1)" viewBox="0 0 46 46"><path d="M4 30 V4 H30" stroke="#b39062" stroke-width="1.2" fill="none"/><circle cx="4" cy="4" r="2.6" fill="#b39062"/><path d="M10 22 q0-12 12-12" stroke="#d8c3a0" fill="none"/></svg>
+  <svg class="corner" style="left:6px;bottom:6px;transform:scaleY(-1)" viewBox="0 0 46 46"><path d="M4 30 V4 H30" stroke="#b39062" stroke-width="1.2" fill="none"/><circle cx="4" cy="4" r="2.6" fill="#b39062"/><path d="M10 22 q0-12 12-12" stroke="#d8c3a0" fill="none"/></svg>
+  <svg class="corner" style="right:6px;bottom:6px;transform:scale(-1,-1)" viewBox="0 0 46 46"><path d="M4 30 V4 H30" stroke="#b39062" stroke-width="1.2" fill="none"/><circle cx="4" cy="4" r="2.6" fill="#b39062"/><path d="M10 22 q0-12 12-12" stroke="#d8c3a0" fill="none"/></svg>
+
+  <div class="head">
+    <div class="en en-top">Executive Gathering Night</div>
+    <div class="orn">つながる</div>
+    <div class="title">経営者<span class="no">の</span>会</div>
+    <div class="limit">限定 16 名</div>
+
+    <!-- line-art toast -->
+    <svg class="visual" width="240" height="70" viewBox="0 0 300 92">
+      <g fill="none" stroke="#b39062" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(128,18) rotate(-14)">
+          <path d="M-15 0 q-2 26 15 30 q17-4 15-30z"/>
+          <path d="M-13.6 11 q2 2 13.6 2 q11.6 0 13.6-2" stroke="#c48b8f"/>
+          <line x1="0" y1="30" x2="0" y2="58"/><path d="M-12 60 q12-4 24 0"/>
+        </g>
+        <g transform="translate(172,18) rotate(14)">
+          <path d="M-15 0 q-2 26 15 30 q17-4 15-30z"/>
+          <path d="M-13.6 11 q2 2 13.6 2 q11.6 0 13.6-2" stroke="#c48b8f"/>
+          <line x1="0" y1="30" x2="0" y2="58"/><path d="M-12 60 q12-4 24 0"/>
+        </g>
+        <path d="M150 2 v-0 M142 0 l-3-4 M158 0 l3-4" />
+        <!-- leaves -->
+        <path d="M30 70 q50-20 90-6" stroke="#d8c3a0"/>
+        <path d="M270 70 q-50-20 -90-6" stroke="#d8c3a0"/>
+      </g>
+      <g fill="#d8c3a0">
+        <ellipse cx="60" cy="58" rx="7" ry="3" transform="rotate(-30 60 58)"/>
+        <ellipse cx="84" cy="54" rx="7" ry="3" transform="rotate(-10 84 54)"/>
+        <ellipse cx="72" cy="68" rx="6" ry="2.6" transform="rotate(20 72 68)"/>
+        <ellipse cx="240" cy="58" rx="7" ry="3" transform="rotate(30 240 58)"/>
+        <ellipse cx="216" cy="54" rx="7" ry="3" transform="rotate(10 216 54)"/>
+        <ellipse cx="228" cy="68" rx="6" ry="2.6" transform="rotate(-20 228 68)"/>
+      </g>
+      <g fill="#c48b8f">
+        <path d="M150 0l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z"/>
+        <circle cx="134" cy="2" r="1.4"/><circle cx="166" cy="2" r="1.4"/>
+      </g>
+    </svg>
+
+    <div class="msg">
+      「経営者は孤独」と、よく言われます。決断も悩みも、ひとりで抱えがちなあなたへ。<br>
+      AIの時代だからこそ、これから大切なのは<b>“人と人とのつながり”</b>。<br>
+      美味しいお料理とお酒を囲みながら、同じ立場の仲間と本音で語り合いませんか。
+    </div>
+
+    <div class="catch">ひとりで抱えない。つながりが力になる時間。</div>
+  </div>
+
+  <div class="grid">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="box">
+        <div class="h"><span class="ja">こんな方へ</span><span class="en">Recommend</span></div>
+        <div class="recs">
+          <div class="rec"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>ひとりで決断し<br>続けて少し<br>疲れている方</div>
+          <div class="rec"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg></div>本音で話せる<br>経営者仲間が<br>ほしい方</div>
+          <div class="rec"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></div>業種をこえて<br>人脈やご縁を<br>広げたい方</div>
+          <div class="rec"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.6 5 6.7 5c2 0 3.4 1.2 5.3 3.1C13.9 6.2 15.3 5 17.3 5c3.1 0 5.1 3.3 3.7 6.4C19 15.6 12 20 12 20z"/></svg></div>AI時代こそ<br>人とのつながりを<br>大切にしたい方</div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="h"><span class="ja">この会で得られること</span><span class="en">Value</span></div>
+        <div class="gets">
+          <div class="get"><div class="n">01</div><div><h4>同じ立場だから分かり合える</h4><p>経営者同士だから話せる悩みや本音を、安心してシェアできます。</p></div></div>
+          <div class="get"><div class="n">02</div><div><h4>席替えでたくさんの出会い</h4><p>少人数＋席替えで、全員とゆっくりお話しいただけます。</p></div></div>
+          <div class="get"><div class="n">03</div><div><h4>新しい視点と経営のヒント</h4><p>他業種の考え方や工夫から、新たな気づきが見つかります。</p></div></div>
+          <div class="get"><div class="n">04</div><div><h4>その場限りで終わらないご縁</h4><p>応援し合える仲間とのつながりが生まれます。</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="date">
+        <div class="lbl">開催日時</div>
+        <div class="yr">2027</div>
+        <div class="d"><span class="m">1</span><span class="sl">/</span><span class="dd">22</span></div>
+        <div class="dow">Fri.<span>金</span></div>
+        <div class="tm">19:00 – 21:30</div>
+      </div>
+      <div class="box fee">
+        <div class="lbl">参加費</div>
+        <div class="sub">お食事・飲み放題込み</div>
+        <div class="yen"><small>¥</small>6,000</div>
+        <div class="pay">当日現地にてお支払い</div>
+        <div class="cap">定員 16名（先着順）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="box flow">
+      <div class="h"><span class="ja">当日の流れ</span><span class="en">Program</span></div>
+      <ol>
+        <li><span class="s">1</span>おひとりずつ自己紹介</li>
+        <li><span class="s">2</span>乾杯。お食事とお酒を楽しみながら交流</li>
+        <li><span class="s">3</span>席替えで、いろいろな方と語らいの時間</li>
+        <li><span class="s">4</span>新しいつながりとご縁をお持ち帰りに</li>
+      </ol>
+    </div>
+    <div class="box">
+      <div class="h"><span class="ja">会場</span><span class="en">Venue</span></div>
+      <div class="place">
+        <div class="ph"><img src="shop.png" alt=""></div>
+        <div>
+          <div class="nm">＋MINA COCO</div>
+          <div class="kana">ミナココ</div>
+          <div class="ad">熊本市東区健軍<br>3丁目39-19</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="apply">
+    <div class="txt">
+      <div class="en">Entry &amp; Contact</div>
+      <h3>お申込み・お問い合わせ</h3>
+      <p>InstagramのDMより、お気軽にご連絡ください。</p>
+    </div>
+    <div class="qr"><img src="qr_mina_otona.svg" alt=""><span>@mina_coco</span></div>
+    <div class="qr"><img src="qr_smile_otona.svg" alt=""><span>@smile_0215_</span></div>
+  </div>
+
+</div></div>
+</body>
+</html>
