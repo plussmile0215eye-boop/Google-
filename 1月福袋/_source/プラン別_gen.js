@@ -5,9 +5,9 @@ const deco=`<div class="frame"></div><div class="frame2"></div>
 ${ume('#b8232f',4.2,'left:2.2em;top:2.2em')}${ume('#f2c9cc',2.6,'left:2em;top:6.6em')}
 ${ume('#b8232f',4.2,'right:2.2em;bottom:2.2em')}${ume('#f2c9cc',2.6,'right:2em;bottom:6.8em')}`;
 const P={
- A:{name:'5回チケット',price:'30,000',otoku:'8,500円',rows:[['回数','全5回'],['1回あたり','6,000円']],hbl:false,catch:'はじめての方にも<br>気軽に使える5回分'},
- B:{name:'11回チケット',price:'60,000',otoku:'24,000円',rows:[['回数','全11回'],['1回あたり','約5,450円']],hbl:true,catch:'しっかり通いたい方に<br>たっぷり11回分'},
- C:{name:'6ヶ月 通い放題',price:'90,000',otoku:'30,000円',rows:[['期間','6ヶ月間 通い放題'],['フル施術','毎月1回OK']],hbl:true,catch:'いちばんおトク！<br>半年間、通い放題'},
+ A:{name:'5回チケット',price:'30,000',otoku:'8,500円',rows:[['回数','全5回'],['1回あたり','6,000円'],['有効期限','6ヶ月']],hbl:false,catch:'はじめての方にも<br>気軽に使える5回分'},
+ B:{name:'11回チケット',price:'60,000',otoku:'24,000円',rows:[['回数','全11回'],['1回あたり','約5,450円'],['有効期限','6ヶ月']],hbl:true,catch:'しっかり通いたい方に<br>たっぷり11回分'},
+ C:{name:'6ヶ月 通い放題',price:'90,000',otoku:'30,000円',rows:[['期間','6ヶ月間'],['ご利用','通い放題'],['フル施術','毎月1回OK']],hbl:true,catch:'いちばんおトク！<br>半年間、通い放題'},
 };
 const dots=k=>`<div style="display:flex;gap:.6em;justify-content:center;align-items:center;font-size:1em;font-weight:900">
  ${['A','B','C'].map(x=>`<span style="width:2.1em;height:2.1em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Shippori Mincho',serif;${x===k?'background:var(--red);color:#fff':'background:#fff;color:#c9b48a;border:.12em solid #e2d3b0'}">${x}</span>`).join('')}

@@ -38,6 +38,7 @@ const front=k=>`<div class="card bg"><div class="frame"></div>
   <div style="display:flex;gap:3mm">
    <div class="f" style="flex:1">ご購入日<div class="line"></div></div>
    <div class="f" style="flex:1">有効期限<div class="line"></div></div></div>
+  <div style="text-align:right;font-size:1.9mm;font-weight:700;color:var(--red);margin-top:-1mm">※有効期限はご購入日から6ヶ月</div>
   <div style="text-align:center;font-size:2.2mm;font-weight:700;color:var(--gold);margin-top:.8mm">${P[k].sub}${P[k].hbl?'　｜　HBLも対象':''}</div>
  </div>
  <div style="position:absolute;left:0;right:0;bottom:3.6mm;text-align:center;font-size:2mm;font-weight:700;color:var(--sub)">
@@ -76,7 +77,7 @@ const karte=k=>{const p=P[k];
   <div style="font-size:2mm;font-weight:700">カルテ貼付用</div></div>
  <div style="position:absolute;left:3mm;right:3mm;top:7.4mm;display:flex;flex-direction:column;gap:1.1mm">
   <div style="display:flex;gap:3mm"><div class="f" style="flex:1.4;font-size:2.2mm">お名前<div class="line"></div>様</div><div class="f" style="flex:1;font-size:2.2mm">購入日<div class="line"></div></div></div>
-  <div style="display:flex;gap:3mm;align-items:flex-end"><div class="f" style="font-size:2.2mm">${p.price}　□現金 □カード □他</div><div class="f" style="flex:1;font-size:2.2mm">期限<div class="line"></div></div></div>
+  <div style="display:flex;gap:3mm;align-items:flex-end"><div class="f" style="font-size:2.2mm">${p.price}　□現金 □カード □他</div><div class="f" style="flex:1;font-size:2.2mm">期限<span style="font-size:1.6mm;color:var(--red)">(購入日+6ヶ月)</span><div class="line"></div></div></div>
  </div>
  <div style="position:absolute;left:0;right:0;top:${k==='C'?18.4:k==='A'?20:18.6}mm;display:flex;justify-content:center">${grid}</div>
  <div style="position:absolute;left:3mm;right:3mm;bottom:1.2mm;font-size:1.6mm;color:var(--sub);font-weight:700;text-align:center">日付・施術内容（パ／眉W／眉P／F${p.hbl?'／HBL':''}）・担当を記入</div>
